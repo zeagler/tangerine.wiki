@@ -1,4 +1,3 @@
-#Tangerine
 **Note: Documentation is undergoing construction. Any annotation `[x]` will be linked to future wiki locations**
 
 ##### What is Tangerine?
