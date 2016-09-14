@@ -1,3 +1,14 @@
+[Required Components](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#required-components)  
+[Setting up Components](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#setting-up-components)  
+[GitHub OAuth](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#github-oauth)  
+[Postgres](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#postgres)  
+[Nginx](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#nginx)  
+[AWS EFS](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#aws-efs)  
+[Example of a live deployment](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#example-of-a-live-deployment)  
+[Local Deployment With Docker](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#with-docker)  
+[Local Deployment Without Docker](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#without-docker)  
+***
+
 This page provides instructions to setup a Tangerine environment. As stated on the [home wiki page](https://github.com/zeagler/tangerine/wiki#neat-how-do-i-start-using-it) the environment has a specific configuration. In future versions the environment will be more malleable and easier to setup.
 
 **Note: There will be a [setup wizard](https://github.com/zeagler/tangerine/issues/28) in the future so a config.yml file won't be necessary** 
@@ -26,7 +37,7 @@ Edit the config.yml file to use the new `GITHUB_OAUTH_ID` and `GITHUB_OAUTH_SECR
 This can be on RDS, a [Docker container](https://hub.docker.com/_/postgres/), ran directly on a host, or any other way that is accessible to every Tangerine server and agent. A database that can only be accessed from a private network improves security. There must be a user capable of creating, inserting, deleting or altering tables for Tangerine to use. When the server starts it will check the database to create or alter required tables. In the `config.yml` file fill out the Postgres username, password, database name, port and host.
 
 #### Nginx
-In this configuration Nginx is used to handle connections to the server running [CherryPy](http://www.cherrypy.org/), serve static files, and redirect HTTP connections to a secure HTTPS connection. This should be a publicly available address that has a route to the private Tangerine server. This can ran as a docker container on the same host as the Tangerine server. The stock [nginx.conf](https://github.com/zeagler/tangerine/blob/master/nginx.conf) provided in the repository can be used as-is or with a few modifications. If used as-is refer to the example below of a [live deployment](https://github.com/zeagler/tangerine/wiki/_new#example-of-a-live-deployment). Otherwise edit the following lines:
+In this configuration Nginx is used to handle connections to the server running [CherryPy](http://www.cherrypy.org/), serve static files, and redirect HTTP connections to a secure HTTPS connection. This should be a publicly available address that has a route to the private Tangerine server. This can ran as a docker container on the same host as the Tangerine server. The stock [nginx.conf](https://github.com/zeagler/tangerine/blob/master/nginx.conf) provided in the repository can be used as-is or with a few modifications. If used as-is refer to the example below of a [live deployment](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#example-of-a-live-deployment). Otherwise edit the following lines:
 ```
 server tangerine:443; -> server ip-address-or-host-name:443;
 ssl_certificate /tangerine/cert.pem; -> certificate /path/to/cert
@@ -102,4 +113,4 @@ sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.bak
 sudo mv /home/user/tangerine/nginx.conf  /etc/nginx/nginx.conf
 sudo /etc/init.d/nginx start
 ```
-Nginx is required until a future commit adds a feature to switch static file serving between CherryPy or Nginx. Make sure the `nginx.conf` file is updated with [required changed.](https://github.com/zeagler/tangerine/wiki/_new#Nginx)
+Nginx is required until a [future commit adds a feature](https://github.com/zeagler/tangerine/issues/39) to switch static file serving between CherryPy or Nginx. Make sure the `nginx.conf` file is updated with [required changed.](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#Nginx)
