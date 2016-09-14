@@ -113,4 +113,4 @@ sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.bak
 sudo mv /home/user/tangerine/nginx.conf  /etc/nginx/nginx.conf
 sudo /etc/init.d/nginx start
 ```
-Nginx is required until a [future commit adds a feature](https://github.com/zeagler/tangerine/issues/39) to switch static file serving between CherryPy or Nginx. Make sure the `nginx.conf` file is updated with [required changed.](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#Nginx)
+Nginx is required until a [future commit adds a feature](https://github.com/zeagler/tangerine/issues/39) to switch static file serving between CherryPy or Nginx. Make sure the `nginx.conf` file is updated with [required changed.](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#nginx)
