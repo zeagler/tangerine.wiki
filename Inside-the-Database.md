@@ -1,0 +1,1 @@
+Placeholder for the detailed description of the database, tables, and columns.
