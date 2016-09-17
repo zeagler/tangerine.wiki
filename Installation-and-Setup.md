@@ -1,12 +1,13 @@
-[Required Components](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#required-components)  
-[Setting up Components](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#setting-up-components)  
-[GitHub OAuth](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#github-oauth)  
-[Postgres](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#postgres)  
-[Nginx](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#nginx)  
-[AWS EFS](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#aws-efs)  
-[Example of a live deployment](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#example-of-a-live-deployment)  
-[Local Deployment With Docker](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#with-docker)  
-[Local Deployment Without Docker](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#without-docker)  
+* [Required Components](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#required-components)  
+* [Setting up Components](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#setting-up-components)  
+  * [GitHub OAuth](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#github-oauth)  
+  * [Postgres](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#postgres)  
+  * [Nginx](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#nginx)  
+  * [AWS EFS](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#aws-efs)  
+* [Example of a live deployment](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#example-of-a-live-deployment)  
+  * [Local Deployment With Docker](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#with-docker)  
+  * [Local Deployment Without Docker](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#without-docker)  
+
 ***
 
 This page provides instructions to setup a Tangerine environment. As stated on the [home wiki page](https://github.com/zeagler/tangerine/wiki#neat-how-do-i-start-using-it) the environment has a specific configuration. In future versions the environment will be more malleable and easier to setup.
@@ -32,9 +33,12 @@ Authorization callback URL: https://my-tangerine.deployment.com/login
 ```
 Edit the config.yml file to use the new `GITHUB_OAUTH_ID` and `GITHUB_OAUTH_SECRET` and ensure authorization is set to be used with `USE_AUTH: True`.
 
+See [Access Control](https://github.com/zeagler/tangerine/wiki/Access-Control#github-oauth) for more information.
 
 #### Postgres
 This can be on RDS, a [Docker container](https://hub.docker.com/_/postgres/), ran directly on a host, or any other way that is accessible to every Tangerine server and agent. A database that can only be accessed from a private network improves security. There must be a user capable of creating, inserting, deleting or altering tables for Tangerine to use. When the server starts it will check the database to create or alter required tables. In the `config.yml` file fill out the Postgres username, password, database name, port and host.
+
+See [Inside the Database](https://github.com/zeagler/tangerine/wiki/Inside-the-Database) for an explanation of the tables and columns being used.
 
 #### Nginx
 In this configuration Nginx is used to handle connections to the server running [CherryPy](http://www.cherrypy.org/), serve static files, and redirect HTTP connections to a secure HTTPS connection. This should be a publicly available address that has a route to the private Tangerine server. This can ran as a docker container on the same host as the Tangerine server. The stock [nginx.conf](https://github.com/zeagler/tangerine/blob/master/nginx.conf) provided in the repository can be used as-is or with a few modifications. If used as-is refer to the example below of a [live deployment](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#example-of-a-live-deployment). Otherwise edit the following lines:
@@ -75,19 +79,14 @@ sudo docker run -d --name nginx --restart always --link tangerine:tangerine -p 8
 
 *The postgres container is backed up on the EFS so it can be migrated from server to server.
 
-While you are on the host access the postgres database to add authorized users. See the `Access control` wiki page [14] to see how GitHub authentication works and how to gather the user information from GitHub.
-```
-sudo docker exec -it postgres psql -U postgres
+While you are on the host, take a moment to add authorized users to Tangerine. See [Access Control](https://github.com/zeagler/tangerine/wiki/Access-Control#how-to-add-a-user) to learn how GitHub authentication works and how to add a user.
 
-INSERT INTO authorized_users VALUES user_id, user_name, user_type
-```
-
-After running those commands Tangerine should be available at the Route53 address. To start using Tangerine reference the `Using the web interface` wiki page [7]
+After running the above commands Tangerine should be available at the Route53 address. To start using Tangerine reference the `Using the web interface` wiki page [7]
 
 For starting an agent see the `Agent` wiki page [13] 
 
 ### Local Deployment
-You can, of course, deploy it locally for testing or demo purposes. Pull the GitHub repository and the docker container. If you don't want to use Docker you can run using the source files, check the `Docker Image` wiki page [15] to ensure your environment is setup with all the dependencies. Take note that without Docker you will only be able to use the server portion and will not be able to execute tasks.
+You can, of course, deploy it locally for testing or demo purposes. Pull the GitHub repository and the docker container. If you don't want to use Docker you can run using the source files, check [Docker Image and Environment](https://github.com/zeagler/tangerine/wiki/Docker-Image-and-Environment) to ensure your environment is setup with all the required dependencies. Take note that without Docker you will only be able to use the server portion and will not be able to execute tasks.
 
 #### With Docker
 Create the `config.yml` file according to the `configuration` wiki page [12]  
@@ -102,7 +101,7 @@ sudo docker run -d --name nginx --restart always --link tangerine:tangerine -p 8
 ```
 
 #### Without Docker
-Check that your environment has all the dependencies used in the `Docker Image` wiki page [15] and create the `/home/user/tangerine/config.yml` file according to the `configuration` wiki page [12].
+Check [Docker Image and Environment](https://github.com/zeagler/tangerine/wiki/Docker-Image-and-Environment) to ensure your environment has all the dependencies needed by Tangerine, and create the `/home/user/tangerine/config.yml` file according to the `configuration` wiki page [12].
 ```
 git pull https://github.com/zeagler/tangerine.git /home/user/tangerine
 openssl req -x509 -newkey rsa:4096 -keyout /home/user/tangerine/key.pem -out /home/user/tangerine/cert.pem -nodes -subj '/CN=localhost'
@@ -113,4 +112,4 @@ sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.bak
 sudo mv /home/user/tangerine/nginx.conf  /etc/nginx/nginx.conf
 sudo /etc/init.d/nginx start
 ```
-Nginx is required until a [future commit adds a feature](https://github.com/zeagler/tangerine/issues/39) to switch static file serving between CherryPy or Nginx. Make sure the `nginx.conf` file is updated with [required changed.](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#nginx)
+Nginx is required until a [future commit adds a feature](https://github.com/zeagler/tangerine/issues/39) to switch static file serving between CherryPy or Nginx. Make sure the `nginx.conf` file is updated with [required changes.](https://github.com/zeagler/tangerine/wiki/Installation-and-Setup#nginx)
