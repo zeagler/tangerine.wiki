@@ -1,4 +1,10 @@
-**As of v0.1.1 GitHub OAuth is the only supported authorization method**
+**As of v0.1.1 GitHub OAuth is the only supported authorization method**  
+* [User Types](https://github.com/zeagler/tangerine/wiki/Access-Control#user-types)  
+* [No Auth](https://github.com/zeagler/tangerine/wiki/Access-Control#no-auth)  
+* [GitHub OAuth](https://github.com/zeagler/tangerine/wiki/Access-Control#github-oauth)  
+  * [How to Setup an OAuth Application](https://github.com/zeagler/tangerine/wiki/Access-Control#how-to-setup-an-oauth-application)  
+  * [How to add a user](https://github.com/zeagler/tangerine/wiki/Access-Control#how-to-add-a-user)  
+  * [How GitHub OAuth authentication works](https://github.com/zeagler/tangerine/wiki/Access-Control#how-github-oauth-authentication-works)  
 
 ***
 ### User Types
