@@ -1,11 +1,11 @@
 This page explains what the Tangerine Agent does and how it works.
 
-* [Role of the Agent](https://github.com/zeagler/tangerine/wiki/agent#role-of-the-agent)
-* [Configure an Agent](https://github.com/zeagler/tangerine/wiki/agent#configure-an-agent)
-* [Execution of Tasks](https://github.com/zeagler/tangerine/wiki/agent#execution-of-tasks)
-* [Metric and Statistic Collection](https://github.com/zeagler/tangerine/wiki/agent#metric-and-statistic-collection)
-* [Log Collection](https://github.com/zeagler/tangerine/wiki/agent#log-collection)
-* [How to start an Agent](https://github.com/zeagler/tangerine/wiki/agent#how-to-start-an-agent)
+* [Role of the Agent](https://github.com/zeagler/tangerine/wiki/Agent#role-of-the-agent)
+* [Configure an Agent](https://github.com/zeagler/tangerine/wiki/Agent#configure-an-agent)
+* [Execution of Tasks](https://github.com/zeagler/tangerine/wiki/Agent#execution-of-tasks)
+* [Metric and Statistic Collection](https://github.com/zeagler/tangerine/wiki/Agent#metric-and-statistic-collection)
+* [Log Collection](https://github.com/zeagler/tangerine/wiki/Agent#log-collection)
+* [How to start an Agent](https://github.com/zeagler/tangerine/wiki/Agent#how-to-start-an-agent)
 
 ***
 
