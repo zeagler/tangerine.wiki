@@ -7,7 +7,7 @@
   * [Cron Scheduling](https://github.com/zeagler/tangerine/wiki/Tasks-and-Jobs#cron-scheduling)
   * [Error Handling](https://github.com/zeagler/tangerine/wiki/Tasks-and-Jobs#error-handling)
   * [What is a run?](https://github.com/zeagler/tangerine/wiki/Tasks-and-Jobs#what-is-a-run)
-* [Jobs](https://github.com/zeagler/tangerine/wiki/Tasks-and-Jobs#job)
+* [Jobs](https://github.com/zeagler/tangerine/wiki/Tasks-and-Jobs#jobs)
   * [What is a job?](https://github.com/zeagler/tangerine/wiki/Tasks-and-Jobs#what-is-a-job)
   * [Tags](https://github.com/zeagler/tangerine/wiki/Tasks-and-Jobs#tags)
   * [Runs](https://github.com/zeagler/tangerine/wiki/Tasks-and-Jobs#runs)
