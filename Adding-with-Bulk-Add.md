@@ -38,7 +38,7 @@ jobs:
             name: task1
             removed_parent_defaults: 
                 - "dvl:/shared"
-            tag:
+            tags:
                 - "extract"
             environment: 
               variable1: value1  
